@@ -5,11 +5,12 @@ third_party {
     type: HOMEPAGE
     value: "https://github.com/google/guice"
   }
-  url {
-    type: ARCHIVE
-    value: "https://github.com/google/guice/archive/4.2.tar.gz"
+  identifier {
+    type: "Git"
+    value: "https://github.com/google/guice.git"
+    version: "554a06567576a209be3720b566486ea47324cd8f"
+    closest_version: "4.2"
   }
-  version: "4.2"
   license_type: NOTICE
   last_upgrade_date {
     year: 2018
