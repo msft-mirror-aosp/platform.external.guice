@@ -81,7 +81,10 @@ genrule {
     name: "guice_munge_srcjar",
     out: ["guice_munge.srcjar"],
     srcs: ["lib/build/munge.jar"],
-    cmd: "zip -q --temp-path $${TMPDIR:-/tmp} $(in) -O $(out) -d MungeTask.java *.class",
+    tools: [
+        "zip2zip",
+    ],
+    cmd: "$(location zip2zip) -i $(in) -o $(out) -x MungeTask.java -x *.class",
 }
 
 genrule {
@@ -107,10 +110,10 @@ genrule {
         "soong_zip",
     ],
     cmd: "for src in $(in); do " +
-        "  mkdir -p $$(dirname $(genDir)/$${src}) && " +
-        "  $(location guice_munge) -DNO_AOP $${src} $(genDir)/$${src} || exit 1; " +
+        "  mkdir -p $$(dirname $(genDir)/munged_tmp/$${src}) && " +
+        "  $(location guice_munge) -DNO_AOP $${src} $(genDir)/munged_tmp/$${src} || exit 1; " +
         " done && " +
-        " $(location soong_zip) -o $(out) -C $(genDir) -D $(genDir)",
+        " $(location soong_zip) -o $(out) -C $(genDir)/munged_tmp -D $(genDir)/munged_tmp",
 }
 
 // Target-side Dalvik, host-side, and host-side Dalvik build
